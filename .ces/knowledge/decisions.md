@@ -22,3 +22,24 @@
 - `.github/workflows/deploy.yml`
 - `deploy/docker-compose.production.yml`
 - `deploy/deploy-automation-gateway`
+
+## Checkout review (2026-12-18)
+
+Redis Lists are the queue transport. A fresh enqueue and an idempotent duplicate both return accepted after Redis confirms the operation. The gateway keeps business payload interpretation in the worker.
+
+This review uses the checked-out source and its cited contracts. A live deployment or enrolled runtime requires its own target readback. Existing dated entries retain their original status and provenance.
+
+## Source evidence
+
+- [README.md](../../README.md)
+- [AGENTS.md](../../AGENTS.md)
+- [requirements.txt](../../requirements.txt)
+- [docker-compose.yml](../../docker-compose.yml)
+- [Dockerfile](../../Dockerfile)
+- [automation_gateway/tests/integration_app.py](../../automation_gateway/tests/integration_app.py)
+- [automation_gateway/tests/support/sandbox_services.py](../../automation_gateway/tests/support/sandbox_services.py)
+- [automation_gateway/tests/test_automation_gateway.py](../../automation_gateway/tests/test_automation_gateway.py)
+- [automation_gateway/tests/test_connection_worker.py](../../automation_gateway/tests/test_connection_worker.py)
+- [automation_gateway/tests/test_n8n_notification_draft.py](../../automation_gateway/tests/test_n8n_notification_draft.py)
+- [automation_gateway/tests/test_redis_job_queue.py](../../automation_gateway/tests/test_redis_job_queue.py)
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml)

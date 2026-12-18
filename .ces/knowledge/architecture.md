@@ -19,3 +19,26 @@ On `feature/entity-activation-control`, the QBO disconnect worker now prepares i
 - `automation_worker/runner.py`
 - `automation_worker/connection.py`
 - `automation_gateway/tests/test_worker_queue_order.py`
+
+## Checkout review (2026-12-18)
+
+Automation Gateway accepts versioned job envelopes through FastAPI and enqueues opaque payloads into configured Redis Lists. A separate worker uses durable processing/retry checkpoints for asynchronous effects.
+
+
+
+The inspected checkout separates `.github`, `automation_gateway`, `automation_worker`, `deploy`, `postman`.
+
+## Source evidence
+
+- [README.md](../../README.md)
+- [AGENTS.md](../../AGENTS.md)
+- [requirements.txt](../../requirements.txt)
+- [docker-compose.yml](../../docker-compose.yml)
+- [Dockerfile](../../Dockerfile)
+- [automation_gateway/tests/integration_app.py](../../automation_gateway/tests/integration_app.py)
+- [automation_gateway/tests/support/sandbox_services.py](../../automation_gateway/tests/support/sandbox_services.py)
+- [automation_gateway/tests/test_automation_gateway.py](../../automation_gateway/tests/test_automation_gateway.py)
+- [automation_gateway/tests/test_connection_worker.py](../../automation_gateway/tests/test_connection_worker.py)
+- [automation_gateway/tests/test_n8n_notification_draft.py](../../automation_gateway/tests/test_n8n_notification_draft.py)
+- [automation_gateway/tests/test_redis_job_queue.py](../../automation_gateway/tests/test_redis_job_queue.py)
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml)
