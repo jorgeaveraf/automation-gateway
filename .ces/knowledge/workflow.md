@@ -27,3 +27,26 @@ The Notification Router's QBO webhook is published. Its QBO rule and Slack templ
 - `deploy/deploy-automation-gateway`
 - `deploy/README.md`
 - `automation_worker/n8n_ingress_draft.md`
+
+## Checkout review (2026-12-18)
+
+Use requirements.txt and the test suites under the gateway and worker packages. Validate a duplicate job and one retry sequence against a disposable Redis instance. Follow the branch/deployment workflow for image publication.
+
+Focused regression entry points include `automation_gateway/tests/integration_app.py`, `automation_gateway/tests/support/sandbox_services.py`, `automation_gateway/tests/test_automation_gateway.py`, `automation_gateway/tests/test_connection_worker.py`, `automation_gateway/tests/test_n8n_notification_draft.py`, `automation_gateway/tests/test_redis_job_queue.py`.
+
+For CES maintenance, inspect `ces activation . --json`, read the relevant domain, update verified durable facts, run `git diff --check` and confirm scoped Git publication. Machine activation is registered independently for each checkout.
+
+## Source evidence
+
+- [README.md](../../README.md)
+- [AGENTS.md](../../AGENTS.md)
+- [requirements.txt](../../requirements.txt)
+- [docker-compose.yml](../../docker-compose.yml)
+- [Dockerfile](../../Dockerfile)
+- [automation_gateway/tests/integration_app.py](../../automation_gateway/tests/integration_app.py)
+- [automation_gateway/tests/support/sandbox_services.py](../../automation_gateway/tests/support/sandbox_services.py)
+- [automation_gateway/tests/test_automation_gateway.py](../../automation_gateway/tests/test_automation_gateway.py)
+- [automation_gateway/tests/test_connection_worker.py](../../automation_gateway/tests/test_connection_worker.py)
+- [automation_gateway/tests/test_n8n_notification_draft.py](../../automation_gateway/tests/test_n8n_notification_draft.py)
+- [automation_gateway/tests/test_redis_job_queue.py](../../automation_gateway/tests/test_redis_job_queue.py)
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml)

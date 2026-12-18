@@ -12,3 +12,24 @@
 - `automation_gateway/api/jobs.py`
 - `automation_gateway/infrastructure/redis_job_queue.py`
 - `automation_gateway/tests/test_automation_gateway.py`
+
+## Checkout review (2026-12-18)
+
+Missing Redis configuration returns 503; an unmapped kind returns 422. Public /health is liveness only. Acceptance must follow confirmed enqueue, while worker completion requires its own receipt.
+
+Use the cited tests and current source contract to reproduce a reported failure. Record the observed symptom, exact boundary, confirmed cause, correction and target verification when a new incident is established.
+
+## Source evidence
+
+- [README.md](../../README.md)
+- [AGENTS.md](../../AGENTS.md)
+- [requirements.txt](../../requirements.txt)
+- [docker-compose.yml](../../docker-compose.yml)
+- [Dockerfile](../../Dockerfile)
+- [automation_gateway/tests/integration_app.py](../../automation_gateway/tests/integration_app.py)
+- [automation_gateway/tests/support/sandbox_services.py](../../automation_gateway/tests/support/sandbox_services.py)
+- [automation_gateway/tests/test_automation_gateway.py](../../automation_gateway/tests/test_automation_gateway.py)
+- [automation_gateway/tests/test_connection_worker.py](../../automation_gateway/tests/test_connection_worker.py)
+- [automation_gateway/tests/test_n8n_notification_draft.py](../../automation_gateway/tests/test_n8n_notification_draft.py)
+- [automation_gateway/tests/test_redis_job_queue.py](../../automation_gateway/tests/test_redis_job_queue.py)
+- [.github/workflows/ci.yml](../../.github/workflows/ci.yml)
